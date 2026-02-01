@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        text-align: center;
+        color: #34495e;
+        margin-top: 25px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 15px 0;
+    }
+
+    /* Header navigation */
+    p {
+        font-size: 15px;
+    }
+
+    p a {
+        text-decoration: none;
+        color: #2980b9;
+        font-weight: 500;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+        color: #1f6391;
+    }
+
+    /* Success / error messages */
+    p[style*="green"] {
+        background-color: #27ae60 !important;
+        border-radius: 6px;
+        max-width: 400px;
+        margin: 10px auto;
+    }
+
+    p[style*="red"] {
+        background-color: #e74c3c !important;
+        border-radius: 6px;
+        max-width: 400px;
+        margin: 10px auto;
+    }
+
+    /* Book grid */
+    #bookContainer {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    /* Book card */
+    #bookContainer > div {
+        background-color: #ffffff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    #bookContainer > div:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    }
+
+    #bookContainer img {
+        display: block;
+        margin: 0 auto 10px;
+        border-radius: 4px;
+    }
+
+    #bookContainer p {
+        margin: 6px 0;
+        font-size: 14px;
+    }
+
+    #bookContainer span {
+        font-weight: 600;
+    }
+
+    /* Delete button */
+    form {
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    button {
+        padding: 8px 14px;
+        background-color: #e74c3c;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #c0392b;
+    }
+</style>
+
+
+</head>
+<body>
+	<h1>Book APP</h1>
+	<hr>
+	<p>
+		Welcome: <b th:text="${session.user.name}"></b> &nbsp;&nbsp;&nbsp;
+		<a href='UserHome'>Home </a> &nbsp;&nbsp;&nbsp;
+		<a href='AllBooks'>Books </a> &nbsp;&nbsp;&nbsp;
+		<a href='MyBooks'>My Books </a> &nbsp;&nbsp;&nbsp;
+		<a href='Logout'>Logout </a>
+	</p>
+	<hr>
+	
+	<p th:if="${deleteResult}" style="text-align: center;background-color: green;color: white; padding: 10px;">
+		Deletion Success
+	</p>
+	<p th:if="${deleteResult==false}" style="text-align: center;background-color: red;color: white; padding: 10px;">
+		Deletion Failed
+	</p>
+	
+	<h2>My Books</h2>
+	<section id="bookContainer">
+		<div th:each="book : ${books}">
+			<img th:src="@{/getCoverImage(id=${book.id})}" height="100px" />
+			<p>Name: <span th:text="${book.name}"></span> </p>
+			<p>Price: <span th:text="${book.price}"></span> </p>
+			<p>User: <span th:text="${book.user.name}"></span> </p>
+			
+			<!--<form th:action="@{/deleteBook(id=${book.id})}" method="post">
+				<button>Delete</button>
+			</form>-->
+			
+			<form action="deleteBook" method="post">
+				<input type="hidden" name="id" th:value="${book.id}" />
+				<button>Delete</button>
+			</form>
+		</div>
+	</section>
+</body>
+</html>

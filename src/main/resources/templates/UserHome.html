@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<style>
+    body {
+        font-family: Arial, Helvetica, sans-serif;
+        background-color: #f4f6f9;
+        margin: 0;
+        padding: 20px;
+        color: #333;
+    }
+
+    h1 {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 10px;
+    }
+
+    h3 {
+        text-align: center;
+        color: #34495e;
+        margin-top: 25px;
+    }
+
+    hr {
+        border: none;
+        border-top: 1px solid #ddd;
+        margin: 15px 0;
+    }
+
+    /* Navigation bar */
+    p {
+        font-size: 15px;
+        text-align: center;
+    }
+
+    p a {
+        text-decoration: none;
+        color: #2980b9;
+        font-weight: 500;
+    }
+
+    p a:hover {
+        text-decoration: underline;
+        color: #1f6391;
+    }
+
+    /* Success / error messages */
+    p[style*="green"] {
+        background-color: #27ae60 !important;
+        border-radius: 6px;
+        max-width: 500px;
+        margin: 10px auto;
+    }
+
+    p[style*="red"] {
+        background-color: #e74c3c !important;
+        border-radius: 6px;
+        max-width: 500px;
+        margin: 10px auto;
+    }
+
+    /* Form styling */
+    form {
+        background-color: #ffffff;
+        max-width: 420px;
+        margin: 30px auto;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    label {
+        font-weight: 600;
+        font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="file"] {
+        width: 100%;
+        padding: 8px 10px;
+        margin-top: 6px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+        font-size: 14px;
+    }
+
+    input[type="text"]:focus,
+    input[type="file"]:focus {
+        outline: none;
+        border-color: #2980b9;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background-color: #27ae60;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #1e8449;
+    }
+</style>
+
+
+</head>
+<body>
+	<h1>Book APP</h1>
+	<hr>
+	<p>
+		Welcome: <b th:text="${session.user.name}"></b> &nbsp;&nbsp;&nbsp;
+		<a href='UserHome'>Home </a> &nbsp;&nbsp;&nbsp;
+		<a href='AllBooks'>Books </a> &nbsp;&nbsp;&nbsp;
+		<a href='MyBooks'>My Books </a> &nbsp;&nbsp;&nbsp;
+		<a href='Logout'>Logout </a>
+	</p>
+	<hr>
+	
+	<div th:if="${msg}">
+		<p th:if="${#strings.contains(msg,'Success')}" th:text="${msg}" style="text-align: center;background-color: green;color: white; padding: 10px;"></p>
+		<p th:if="${!#strings.contains(msg,'Success')}" th:text="${msg}" style="text-align: center;background-color: red;color: white; padding: 10px;"></p>
+	</div>
+	<h3>Add New Book:</h3>
+	<form action="AddBook" method="post" enctype="multipart/form-data">
+		<label>Name:</label>
+		<input type='text' name='name' required /> <br><br>
+		<label>Price:</label>
+		<input type='text' pattern='[0-9]+' name='price' required /> <br><br>
+		<label>Cover Image:</label>
+		<input type='file' name='cImage' accept="image/*" /> <br><br>
+		<label>Book Pdf:</label>
+		<input type='file' name='ctn' accept=".pdf" /> <br><br>
+		<button>Add</button>
+	</form>
+</body>
+</html>
